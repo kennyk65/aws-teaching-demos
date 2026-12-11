@@ -31,7 +31,7 @@ Everything else (IAM execution role, ECR repository, model, tools, entrypoint co
                                            │   build_agent() → Strands Agent │
                                            │        │  tools:                │
                                            │        │   - weather            │
-                                           │        │   - celcius_to_faren.  │
+                                           │        │   - celsius_to_faren.  │
                                            │        ▼                        │
                                            │   BedrockModel (Claude Sonnet) │
                                            └───────────────┬────────────────┘
@@ -52,7 +52,7 @@ Provisioned by CloudFormation:
 1. The CLI (or console) sends a payload `{"actor_id": ..., "prompt": ...}` with a session id to the endpoint.
 2. `BedrockAgentCoreApp` routes the request to the `@app.entrypoint` function.
 3. The entrypoint builds a fresh Strands `Agent` (model + tools, no hooks) and invokes it with the user prompt.
-4. The agent reasons, optionally calls the `weather` and `celcius_to_farenheit` tools, and returns an answer in Fahrenheit.
+4. The agent reasons, optionally calls the `weather` and `celsius_to_farenheit` tools, and returns an answer in Fahrenheit.
 5. The entrypoint returns `{"result", "session_id", "actor_id"}`.
 
 Because there are no memory hooks, each invocation is independent. The `session_id`/`actor_id` are still echoed back for continuity with the original contract and for future use.
@@ -82,7 +82,7 @@ Adapted from the source. Changes:
 - **Simplify** `build_agent`: drop the `session_id`/`actor_id` hook-provider parameters and the `hooks=[...]` argument. It becomes a simple factory that returns an `Agent` with `model`, `tools`, and `system_prompt`.
 - **Update the system prompt**: keep the weather/Fahrenheit/freezing-point guidance; remove the two lines that instruct the model to use session memory ("Treat prior messages in this same session as available short-term memory." and the "answer from session memory" line), since there is no memory.
 - **Keep** the entrypoint contract intact: still read `actor_id` and `prompt` from the payload, still derive `session_id` from `context.session_id or actor_id`, still return `{"result", "session_id", "actor_id"}`. This preserves the public shape without depending on memory.
-- **Keep** both tools unchanged: `weather(location)` (returns the hard-coded `"Sunny and -5 degrees Celsius"`) and `celcius_to_farenheit(celcius)`.
+- **Keep** both tools unchanged: `weather(location)` (returns the hard-coded `"Sunny and -5 degrees Celsius"`) and `celsius_to_farenheit(celsius)`.
 - **Keep** the model id and `BedrockModel` configuration unchanged.
 
 ### 3. `requirements.txt`

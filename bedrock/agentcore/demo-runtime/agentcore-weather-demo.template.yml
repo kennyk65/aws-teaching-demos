@@ -171,10 +171,10 @@ Resources:
                 type: aws_proxy
                 httpMethod: POST
                 uri: !Sub arn:${AWS::Partition}:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${ForecastFunction.Arn}/invocations
-          /celcius_to_farenheit:
+          /celsius_to_farenheit:
             get:
               parameters:
-                - name: celcius
+                - name: celsius
                   in: query
                   required: true
                   schema:
@@ -185,7 +185,7 @@ Resources:
               x-amazon-apigateway-integration:
                 type: aws_proxy
                 httpMethod: POST
-                uri: !Sub arn:${AWS::Partition}:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${CelciusToFarenheitFunction.Arn}/invocations
+                uri: !Sub arn:${AWS::Partition}:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${celsiusToFarenheitFunction.Arn}/invocations
 
   WeatherFunction:
     Type: AWS::Serverless::Function
@@ -243,26 +243,26 @@ Resources:
                 "body": json.dumps({"result": result}),
             }
 
-  CelciusToFarenheitFunction:
+  celsiusToFarenheitFunction:
     Type: AWS::Serverless::Function
     Condition: ShouldCreateGateway
     Properties:
-      FunctionName: !Sub ${AgentName}-celcius-to-farenheit-tool
+      FunctionName: !Sub ${AgentName}-celsius-to-farenheit-tool
       Runtime: python3.12
       Handler: index.handler
       Events:
-        CelciusToFarenheit:
+        celsiusToFarenheit:
           Type: Api
           Properties:
             RestApiId: !Ref WeatherApi
-            Path: /celcius_to_farenheit
+            Path: /celsius_to_farenheit
             Method: GET
       InlineCode: |
         import json
 
         def handler(event, context):
             params = event.get("queryStringParameters") or {}
-            result = (float(params["celcius"]) * 9 / 5) + 32
+            result = (float(params["celsius"]) * 9 / 5) + 32
             return {
                 "statusCode": 200,
                 "headers": {"Content-Type": "application/json"},
@@ -343,9 +343,9 @@ Resources:
                   Method: GET
                   Name: forecast
                   Description: Get a multi-day weather forecast for a location.
-                - Path: /celcius_to_farenheit
+                - Path: /celsius_to_farenheit
                   Method: GET
-                  Name: celcius_to_farenheit
+                  Name: celsius_to_farenheit
                   Description: Convert a Celsius temperature into Fahrenheit.
 
   # Optional: only created when CreateMemory == "true".

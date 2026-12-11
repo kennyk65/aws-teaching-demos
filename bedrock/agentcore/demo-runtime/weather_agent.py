@@ -39,17 +39,17 @@ logger.info("Defining Tools...")
 
 @tool
 def weather(location):
-    """Get current weather information in the given location.  All temperatures are returned in Celcius."""
+    """Get current weather information in the given location.  All temperatures are returned in celsius."""
     return "Sunny and -5 degrees Celsius"
 
 @tool
-def celcius_to_farenheit(celcius):
-    """Converts the given celcius temperature into farenheit.  Input is expected to be a number. Return value will be in Farenheit."""
-    return (float(celcius) * 9/5) + 32
+def celsius_to_farenheit(celsius):
+    """Converts the given celsius temperature into farenheit.  Input is expected to be a number. Return value will be in Farenheit."""
+    return (float(celsius) * 9/5) + 32
 
 @tool(context=True)
 def forecast(location: str, tool_context: ToolContext):
-    """Get a multi-day weather forecast for the given location.  All temperatures are returned in Celcius."""
+    """Get a multi-day weather forecast for the given location.  All temperatures are returned in celsius."""
     
     # Get / pass the same session used by this agent to check the weather.
     session_id = tool_context.invocation_state["session_id"]
@@ -78,14 +78,14 @@ custom_model = BedrockModel(
 def build_agent() -> Agent:
     system_prompt = """
     You are a helpful assistant. You can use the weather tool to tell the current weather, and the forecast tool for upcoming days.  
-    Users prefer Farenheit temperature scale and should not be exposed to Celcius.
-    The freezing point of water is 0 degrees Celcius, which is 32 degrees Farenheit.  Expect water to freeze at or below these temperatures.  
+    Users prefer Farenheit temperature scale and should not be exposed to celsius.
+    The freezing point of water is 0 degrees celsius, which is 32 degrees Farenheit.  Expect water to freeze at or below these temperatures.  
     """
 
     return Agent(
         callback_handler=None,      # Suppress Strands default PrintingCallbackHandler, which would duplicate our logging.
         model=custom_model,
-        tools=[weather, forecast, celcius_to_farenheit],
+        tools=[weather, forecast, celsius_to_farenheit],
         system_prompt=system_prompt
     )
 

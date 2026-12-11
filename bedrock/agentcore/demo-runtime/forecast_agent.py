@@ -17,7 +17,7 @@ logger.info("Defining Tools...")
 
 @tool
 def forecast(location):
-    """Get a multi-day weather forecast for the given location.  All temperatures are returned in Celcius."""
+    """Get a multi-day weather forecast for the given location.  All temperatures are returned in celsius."""
     return (
         "5-day forecast: "
         "Day 1: Sunny, high -2 degrees Celsius, low -8 degrees Celsius. "
@@ -28,9 +28,9 @@ def forecast(location):
     )
 
 @tool
-def celcius_to_farenheit(celcius):
-    """Converts the given celcius temperature into farenheit.  Input is expected to be a number. Return value will be in Farenheit."""
-    return (float(celcius) * 9/5) + 32
+def celsius_to_farenheit(celsius):
+    """Converts the given celsius temperature into farenheit.  Input is expected to be a number. Return value will be in Farenheit."""
+    return (float(celsius) * 9/5) + 32
 
 
 model_id="us.anthropic.claude-sonnet-4-6"
@@ -45,13 +45,13 @@ def build_agent() -> Agent:
     system_prompt = """
     You are a helpful assistant. You can use the forecast tool to provide a weather forecast for a given location.  
     Always summarize the upcoming days clearly, day by day.
-    Users prefer Farenheit temperature scale and should not be exposed to Celcius.
+    Users prefer Farenheit temperature scale and should not be exposed to celsius.
     """
 
     return Agent(
         callback_handler=None,      # Suppress Strands default PrintingCallbackHandler, which would duplicate our logging.
         model=custom_model,
-        tools=[forecast, celcius_to_farenheit],
+        tools=[forecast, celsius_to_farenheit],
         system_prompt=system_prompt
     )
 

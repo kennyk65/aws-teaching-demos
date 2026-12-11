@@ -11,7 +11,7 @@ class FakeContext:
 class TestWeatherAgentGateway:
     def test_gateway_discovers_weather_tools(self):
         tool_names = {tool.tool_name.rsplit("___", 1)[-1] for tool in gateway_tools}
-        assert {"weather", "forecast", "celcius_to_farenheit"} <= tool_names
+        assert {"weather", "forecast", "celsius_to_farenheit"} <= tool_names
 
     def test_current_weather(self):
         session_id = f"gateway-weather-session-{uuid4().hex}"

@@ -47,8 +47,8 @@ if not gateway_tools:
 def build_agent(tools, actor_id: str, session_id: str) -> Agent:
     system_prompt = """
     You are a helpful assistant. You can use the weather tool to tell the current weather, and the forecast tool for upcoming days.
-    Users prefer Farenheit temperature scale and should not be exposed to Celcius.
-    The freezing point of water is 0 degrees Celcius, which is 32 degrees Farenheit. Expect water to freeze at or below these temperatures.
+    Users prefer Farenheit temperature scale and should not be exposed to celsius.
+    The freezing point of water is 0 degrees celsius, which is 32 degrees Farenheit. Expect water to freeze at or below these temperatures.
     """
 
     memory_config = AgentCoreMemoryConfig(
